@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Sensibull Adjustment Cost Recorder",
+  "version": "1.0.0",
+  "description": "Record and track the cumulative cost of options position adjustments per expiry on Sensibull.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://app.sensibull.com/*",
+    "https://sensibull.com/*",
+    "https://web.sensibull.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.sensibull.com/*",
+        "https://sensibull.com/*",
+        "https://web.sensibull.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
